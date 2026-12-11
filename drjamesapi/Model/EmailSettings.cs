@@ -37,6 +37,11 @@
         /// </summary>
         public int port { get; set; }
         /// <summary>
+        /// Check whether the mail server's certificate was revoked. Keep true on the live server.
+        /// Antivirus mail scanning (e.g. Avast) uses certificates that cannot be checked.
+        /// </summary>
+        public bool checkCertificateRevocation { get; set; } = true;
+        /// <summary>
         /// To Email (admin)
         /// </summary>
         public string toEmail { get; set; } = string.Empty;

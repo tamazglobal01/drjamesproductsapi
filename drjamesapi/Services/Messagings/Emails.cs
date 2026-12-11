@@ -249,6 +249,7 @@ namespace drjamesapi.Services.Messagings
                 : _emailSettings.port == 465
                     ? MailKit.Security.SecureSocketOptions.SslOnConnect
                     : MailKit.Security.SecureSocketOptions.StartTls;
+            client.CheckCertificateRevocation = _emailSettings.checkCertificateRevocation;
             await client.ConnectAsync(_emailSettings.host, _emailSettings.port, option);
         }
 
