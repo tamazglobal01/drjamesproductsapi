@@ -3,8 +3,6 @@ using drjamesapi.Model.DTO;
 using drjamesapi.Models.DTO;
 using drjamesapi.Services.IServices.Messagings;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Cryptography;
-using System.Text;
 using static drjamesapi.Helpers.ApiException;
 
 namespace drjamesapi.Controllers.Website
@@ -16,33 +14,18 @@ namespace drjamesapi.Controllers.Website
     public class ContactUsController : ControllerBase
     {
         private readonly IEMailService _emails;
-        private readonly IConfiguration _config;
 
-        public ContactUsController(IEMailService emails, IConfiguration config)
+        public ContactUsController(IEMailService emails)
         {
             _emails = emails;
-            _config = config;
         }
 
         /// <summary>
-        /// Send a contact request email to the admin. Called only by the website server,
-        /// which does the reCAPTCHA check and sends Website:ApiKey in X-Website-Key.
+        /// Send a contact request email to the admin.
         /// </summary>
         [HttpPost]
         public async Task<ActionResult> Post([FromBody] ContactRequestDTO request)
         {
-            var key = _config["Website:ApiKey"];
-            if (string.IsNullOrEmpty(key) || !CryptographicOperations.FixedTimeEquals(
-                    Encoding.UTF8.GetBytes(Request.Headers["X-Website-Key"].ToString()), Encoding.UTF8.GetBytes(key)))
-            {
-                return Unauthorized(new ResponseDTO
-                {
-                    IsSuccess = false,
-                    ResponseCode = 401,
-                    Message = "Not allowed."
-                });
-            }
-
             if (!ModelState.IsValid)
             {
                 ServerResult.ThrowMissingJSON();
